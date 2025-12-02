@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>USJ 大阪環球影城特種兵攻略 2025 (AI Powered)</title>
+    
+    <!-- iOS 主畫面圖示設定 (使用您的 Google Drive 圖片) -->
+    <link rel="apple-touch-icon" href="https://drive.google.com/uc?export=view&id=1Tfqa00Y_wVTV2_cJgEdX_z5f5GPbrER0">
+    <link rel="icon" href="https://drive.google.com/uc?export=view&id=1Tfqa00Y_wVTV2_cJgEdX_z5f5GPbrER0">
+    
+    <!-- 設定 Web App 模式，隱藏 Safari 網址列 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="USJ 特種兵">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Markdown Parser for AI responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+        
+        /* 1. 視覺核心：純黑高對比 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .usj-bg {
+            background-color: #000000;
+            background-image: 
+                radial-gradient(circle at 50% 0%, #0f172a 0%, #000000 50%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        /* 2. 卡片樣式 */
+        .card-solid {
+            background-color: #0a0a0a;
+            border: 1px solid #333333;
+            box-shadow: 0 4px 10px rgba(0,0,0,1);
+        }
+        .card-solid:active {
+            border-color: #666;
+        }
+
+        /* 3. 文字高亮 */
+        .highlight-yellow { color: #facc15; font-weight: bold; }
+        .highlight-green { color: #4ade80; font-weight: bold; }
+        .highlight-red { color: #f87171; font-weight: bold; }
+
+        /* 動畫 */
+        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tab 按鈕 */
+        .tab-btn { transition: all 0.2s; border: 1px solid transparent; }
+        .tab-btn.active {
+            background-color: #eab308;
+            color: #000000;
+            font-weight: 900;
+            box-shadow: 0 0 10px rgba(234, 179, 8, 0.4);
+        }
+        .tab-btn.inactive {
+            background-color: #171717;
+            color: #9ca3af;
+            border-color: #262626;
+        }
+
+        /* Chat Styles */
+        .chat-msg {
+            max-width: 85%;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .chat-user {
+            background-color: #1e3a8a;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 0;
+            border: 1px solid #3b82f6;
+        }
+        .chat-ai {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            margin-right: auto;
+            border-bottom-left-radius: 0;
+            border: 1px solid #374151;
+        }
+        .chat-ai strong { color: #facc15; }
+        .typing-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #9ca3af;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both;
+            margin-right: 2px;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Modal Transitions */
+        .modal { transition: opacity 0.2s ease, transform 0.2s ease; }
+        .modal.hidden { pointer-events: none; opacity: 0; }
+        .modal:not(.hidden) { opacity: 1; pointer-events: auto; }
+    </style>
+</head>
+<body class="usj-bg antialiased overflow-x-hidden">
+
+    <!-- App Container -->
+    <div class="max-w-md mx-auto relative min-h-screen pb-24 bg-black">
+        
+        <!-- Header -->
+        <div class="pt-8 pb-4 px-6 border-b border-gray-800 bg-[#050505] sticky top-0 z-50 shadow-2xl flex justify-between items-center">
+            <div class="flex-1"></div> <!-- Spacer -->
+            <div class="text-center">
+                <h1 class="text-2xl font-black text-yellow-500 tracking-wider uppercase flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-biohazard"></i> USJ 特種兵
+                </h1>
+                <div class="flex justify-center items-center gap-2 mt-1">
+                    <span class="text-[10px] bg-blue-950 text-blue-200 border border-blue-800 px-2 py-0.5 rounded font-mono">2025.12 調研版</span>
+                    <span class="text-[10px] bg-purple-900 text-purple-200 border border-purple-800 px-2 py-0.5 rounded font-mono"><i class="fa-solid fa-wand-magic-sparkles"></i> AI</span>
+                </div>
+            </div>
+            <div class="flex-1 flex justify-end">
+                <button onclick="openApiModal()" class="text-gray-400 hover:text-white p-2">
+                    <i class="fa-solid fa-gear text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Warning Alert -->
+        <div class="px-4 mt-4">
+            <div class="bg-[#2a0a0a] border border-[#7f1d1d] border-l-4 border-l-red-500 p-3 rounded flex items-start gap-3 shadow-lg">
+                <i class="fa-solid fa-triangle-exclamation text-red-500 mt-1"></i>
+                <div>
+                    <h3 class="font-bold text-red-400 text-sm">2025/12 重大情報</h3>
+                    <ul class="text-xs text-red-200 list-disc pl-4 mt-1 space-y-1">
+                        <li><strong>水世界休演</strong>：12/8 ~ 12/24 維修。</li>
+                        <li><strong>咚奇剛國度</strong>：已開放，人潮極多，需整理券。</li>
+                        <li><strong>單人騎士 (SR)</strong>：咚奇剛 & 瑪利歐賽車皆開放 SR，請多利用。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="sticky top-[85px] z-40 px-2 mt-4">
+            <div class="flex gap-2 bg-black/90 p-2 rounded-lg border border-gray-800 backdrop-blur-md overflow-x-auto">
+                <button onclick="switchTab('timeline')" id="btn-timeline" class="tab-btn active flex-1 py-3 text-sm rounded text-center min-w-[60px]">
+                    <i class="fa-solid fa-stopwatch block text-lg mb-1"></i>作戰
+                </button>
+                <button onclick="switchTab('ai')" id="btn-ai" class="tab-btn inactive flex-1 py-3 text-sm rounded text-center min-w-[60px] relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-900/0 via-purple-500/20 to-purple-900/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                    <i class="fa-solid fa-robot block text-lg mb-1 text-purple-400"></i><span class="text-purple-300 font-bold">AI參謀</span>
+                </button>
+                <button onclick="switchTab('map')" id="btn-map" class="tab-btn inactive flex-1 py-3 text-sm rounded text-center min-w-[60px]">
+                    <i class="fa-solid fa-map-location-dot block text-lg mb-1"></i>地圖
+                </button>
+                <button onclick="switchTab('tips')" id="btn-tips" class="tab-btn inactive flex-1 py-3 text-sm rounded text-center min-w-[60px]">
+                    <i class="fa-solid fa-bolt block text-lg mb-1"></i>秘技
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-area" class="px-4 mt-4 min-h-[50vh] pb-20">
+            <!-- JS will inject content here -->
+        </div>
+
+        <!-- Mission Detail Modal (New!) -->
+        <div id="mission-modal" class="modal fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4">
+            <div class="bg-[#111] border border-gray-700 w-full max-w-sm rounded-2xl p-0 shadow-2xl flex flex-col max-h-[85vh]">
+                <div class="p-5 border-b border-gray-800 flex justify-between items-start bg-[#1a1a1a] rounded-t-2xl">
+                    <div>
+                        <div class="text-xs font-mono text-gray-500 mb-1" id="m-time">00:00</div>
+                        <h3 id="m-title" class="text-xl font-black text-white uppercase tracking-wider">Mission Title</h3>
+                    </div>
+                    <button onclick="closeMissionModal()" class="text-gray-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                
+                <div class="p-5 overflow-y-auto custom-scrollbar">
+                    <div class="mb-4">
+                        <h4 class="text-xs text-blue-400 font-bold mb-2 uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-crosshairs"></i> 主要目標
+                        </h4>
+                        <p id="m-desc" class="text-sm text-gray-200 leading-relaxed font-medium">Description...</p>
+                    </div>
+
+                    <div class="mb-4 bg-gray-900 p-3 rounded border border-gray-800">
+                        <h4 class="text-xs text-yellow-500 font-bold mb-2 uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb"></i> 普通票券生存戰術
+                        </h4>
+                        <div id="m-details" class="text-sm text-gray-400 leading-relaxed space-y-2">Details...</div>
+                    </div>
+
+                    <div id="m-alt" class="mb-4 bg-[#222] p-3 rounded border border-gray-700 hidden">
+                        <h4 class="text-xs text-red-400 font-bold mb-2 uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-route"></i> 替代備案 (Plan B)
+                        </h4>
+                        <div id="m-alt-content" class="text-sm text-gray-300 leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div class="p-4 border-t border-gray-800 bg-[#1a1a1a] rounded-b-2xl">
+                    <button onclick="closeMissionModal()" class="w-full py-3 bg-gray-800 hover:bg-gray-700 text-white rounded font-bold transition-colors border border-gray-600">
+                        了解，執行任務
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone Detail Modal -->
+        <div id="zone-modal" class="modal fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4">
+            <div class="bg-[#111] border border-gray-700 w-full max-w-sm rounded-2xl p-5 shadow-2xl">
+                <div class="flex justify-between items-start mb-4 border-b border-gray-800 pb-2">
+                    <h3 id="modal-title" class="text-xl font-black text-white uppercase tracking-wider">ZONE</h3>
+                    <button onclick="closeZoneModal()" class="text-gray-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-gray-900 p-3 rounded border border-gray-800">
+                        <h4 class="text-xs text-gray-500 font-bold mb-1 uppercase">地形結構</h4>
+                        <p id="modal-layout" class="text-sm text-gray-200 leading-relaxed">Layout...</p>
+                    </div>
+                    <div class="bg-blue-900/20 p-3 rounded border border-blue-900/50">
+                        <h4 class="text-xs text-blue-400 font-bold mb-1 uppercase">戰術導航</h4>
+                        <p id="modal-nav" class="text-sm text-blue-100 leading-relaxed">Nav...</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mt-4">
+                        <a id="btn-google-map" href="#" target="_blank" class="flex flex-col items-center justify-center bg-[#222] hover:bg-[#333] border border-gray-700 text-white py-3 rounded transition-colors">
+                            <i class="fa-solid fa-location-dot text-red-500 text-xl mb-1"></i><span class="text-[10px] text-gray-400">定位</span>
+                        </a>
+                        <a id="btn-search-map" href="#" target="_blank" class="flex flex-col items-center justify-center bg-[#222] hover:bg-[#333] border border-gray-700 text-white py-3 rounded transition-colors">
+                            <i class="fa-solid fa-image text-blue-500 text-xl mb-1"></i><span class="text-[10px] text-gray-400">搜圖</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Key Modal -->
+        <div id="api-modal" class="modal fixed inset-0 z-[110] bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4">
+            <div class="bg-[#111] border border-purple-500/50 w-full max-w-sm rounded-2xl p-6 shadow-2xl relative">
+                <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-key text-purple-500"></i> 設定 API Key
+                </h3>
+                <p class="text-xs text-gray-400 mb-4">輸入您的 Google Gemini API Key 以啟用 AI 戰術參謀功能。Key 僅會儲存在您的瀏覽器中。</p>
+                
+                <input type="password" id="api-key-input" placeholder="貼上您的 API Key" class="w-full bg-[#222] border border-gray-700 rounded p-3 text-white focus:border-purple-500 focus:outline-none mb-4 font-mono text-sm">
+                
+                <div class="flex gap-2">
+                    <button onclick="saveApiKey()" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded transition-colors">儲存</button>
+                    <button onclick="closeApiModal()" class="flex-1 bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold py-2 rounded transition-colors">取消</button>
+                </div>
+                <div class="mt-4 text-[10px] text-gray-600 text-center">
+                    沒有 Key? <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-purple-400 underline">前往 Google AI Studio 獲取</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-[#0a0a0a] border-t border-gray-800 p-3 z-50">
+        <div class="max-w-md mx-auto flex justify-between items-center px-4">
+            <div class="text-[10px] font-mono text-gray-500">STATUS: ONLINE</div>
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <span class="text-xs font-bold text-green-500">作戰執行中</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 核心數據 (加入 moreInfo 戰術詳情) ---
+        const scheduleData = [
+            { 
+                id: 1, 
+                time: "06:15", 
+                title: "抵達排隊區", 
+                desc: "12月旺季，06:30 是最後底線。在隊伍中吃早餐。", 
+                icon: "fa-person-running", 
+                color: "text-blue-400", 
+                important: true, 
+                tip: "早起=省下3000元快通費。",
+                details: `
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>位置選擇：</strong>建議排在「驗票口正前方」的隊伍，通常比兩側前進快一點。</li>
+                        <li><strong>早餐策略：</strong>前一天先去便利商店買好御飯糰或麵包。排隊這1小時是你最後可以悠閒吃東西的時間。</li>
+                        <li><strong>廁所情報：</strong>排隊區外圍有廁所，建議入園前30分鐘輪流去上，入園後第一時間不要找廁所。</li>
+                    </ul>`,
+                alt: null
+            },
+            { 
+                id: 2, 
+                time: "07:30", 
+                title: "入園 & 抽整理券", 
+                desc: "1. 驗票後立刻站定開 App。<br>2. 抽整理券：選 16:00 後。", 
+                icon: "fa-mobile-screen", 
+                color: "text-red-500", 
+                important: true, 
+                tip: "App掛掉？立刻跑哈利波特區抽紙本。",
+                details: `
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>抽籤策略：</strong>為什麼選下午？因為早上大家都往那邊衝，排隊時間最長。選 16:00-17:00 可以同時看到黃昏與夜晚點燈的任天堂世界。</li>
+                        <li><strong>如果App當機：</strong>這是常態。請立刻打開地圖，全速前往「哈利波特巨石陣」附近的「中央公園」區域，那裡有實體發券機。</li>
+                        <li><strong>團體注意：</strong>請將所有人的門票掃入同一支手機，由一個人統一抽，確保大家時間一致。</li>
+                    </ul>`,
+                alt: null
+            },
+            { 
+                id: 3, 
+                time: "08:00", 
+                title: "首戰：飛天翼龍", 
+                desc: "逆向操作，直奔侏儸紀。此時排隊最短。", 
+                icon: "fa-dragon", 
+                color: "text-orange-400", 
+                important: false, 
+                tip: "怕高者改衝好萊塢美夢。",
+                details: `
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>標準戰術：</strong>大多數人第一站會衝瑪利歐或庫巴。這時候侏儸紀區相對空曠。</li>
+                        <li><strong>單人騎士 (Single Rider)：</strong>雖然一早人少可能還沒開 SR，但如果有開，請毫不猶豫走進去。</li>
+                        <li><strong>置物櫃：</strong>飛天翼龍要求「完全淨空」口袋。請準備好硬幣(可退幣)或感應支付，迅速寄物。</li>
+                    </ul>`,
+                alt: "<strong>備案：好萊塢美夢 (前向)</strong><br>如果你不敢玩飛天翼龍，入園後直走的好萊塢美夢是最佳替代品。注意：倒退版 (Backdrop) 排隊通常比前向版久很多。"
+            },
+            { 
+                id: 4, 
+                time: "09:30", 
+                title: "哈利波特禁忌之旅", 
+                desc: "務必走單人通道 (SR)，20分鐘搞定。", 
+                icon: "fa-wand-magic-sparkles", 
+                color: "text-purple-400", 
+                important: false, 
+                tip: "置物櫃動作要快。",
+                details: `
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>單人通道入口：</strong>在城堡大門口跟工作人員說「Single Rider」。這條路通常直通置物櫃，省去繞行溫室花園的時間。</li>
+                        <li><strong>暈車警告：</strong>此設施極易暈車。如果你剛吃完早餐，請斟酌。</li>
+                        <li><strong>拍照點：</strong>不想排隊玩設施？去拍湖面倒影的霍格華茲，早上順光最美。</li>
+                        <li><strong>奶油啤酒：</strong>別在入口第一攤買，活米村裡面還有兩攤，通常人比較少。</li>
+                    </ul>`,
+                alt: "<strong>備案：鷹馬的飛行</strong><br>這只是小型雲霄飛車，但可以從高處看海格小屋。如果禁忌之旅排超過 100 分鐘，可以考慮先玩這個。"
+            },
+            { 
+                id: 5, 
+                time: "11:00", 
+                title: "提早午餐", 
+                desc: "12點餐廳是戰場。推薦去侏儸紀區或小小兵區。", 
+                icon: "fa-burger", 
+                color: "text-yellow-400", 
+                important: false, 
+                tip: "奇諾比奧餐廳券可能已發完。",
+                details: `
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>推薦餐廳 1：新發現餐廳 (Discovery Restaurant)</strong><br>位於侏儸紀區，座位多，有丼飯類，出餐快。</li>
+                        <li><strong>推薦餐廳 2：快樂咖啡廳 (Happiness Cafe)</strong><br>位於小小兵區，有飲料吧喝到飽！適合休息久一點。</li>
+                        <li><strong>省錢戰術：</strong>如果不想花大錢，可以在路邊買火雞腿或小小兵包子墊胃，撐到離園再吃大餐。</li>
+                    </ul>`,
+                alt: "<strong>備案：路邊攤車</strong><br>如果所有餐廳都要排 40 分鐘以上，去買吉拿棒或熱狗，坐在路邊長椅吃。節省時間去排設施。"
+            },
+            { 
+                id: 6, 
+                time: "13:00", 
+                title: "室內秀/購物", 
+                desc: "戶外排隊長，改看柯南4D或歡樂好聲音。", 
+                icon: "fa-masks-theater", 
+                color: "text-cyan-400", 
+                important: false, 
+                tip: "天氣熱/冷時的最佳避難所。",
+                details: `
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>歡樂好聲音 (Sing)：</strong>這是高品質的真人演唱秀，全室內冷暖氣開放，非常適合作為午後的體力回覆站。</li>
+                        <li><strong>名偵探柯南 4-D：</strong>2025 新常駐設施。排隊通常在 40-60 分鐘，因為一次容納人數多，隊伍消化快。</li>
+                        <li><strong>購物：</strong>趁現在大家都在排設施，商店人較少。先把伴手禮買好（如果要退稅，建議 16:00 前去排）。</li>
+                    </ul>`,
+                alt: null
+            },
+            { 
+                id: 7, 
+                time: "16:00", 
+                title: "進攻任天堂", 
+                desc: "1. 咚奇剛礦車 (SR)。<br>2. 瑪利歐賽車 (SR)。", 
+                icon: "fa-gamepad", 
+                color: "text-green-500", 
+                important: true, 
+                tip: "咚奇剛入口在深處隧道。",
+                details: `
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>咚奇剛攻略：</strong>新設施排隊絕對最長。若有開放單人騎士，請務必使用。如果沒有，請做好排 100 分鐘以上的心理準備。</li>
+                        <li><strong>瑪利歐賽車：</strong>單人通道入口在城堡大門左側。雖然會錯過庫巴書房的布景，但速度快非常多。</li>
+                        <li><strong>能量手環：</strong>如果你只想玩設施，其實不用買手環（約 ¥4200）。手環是為了玩「敲磚塊」和「小遊戲」收集鑰匙用的。基本票時間有限，建議專注在大型設施。</li>
+                    </ul>`,
+                alt: null
+            },
+            { 
+                id: 8, 
+                time: "19:00", 
+                title: "撿漏 & 聖誕樹", 
+                desc: "大白鯊夜間版、好萊塢美夢、拍聖誕樹。", 
+                icon: "fa-moon", 
+                color: "text-indigo-400", 
+                important: false, 
+                tip: "閉園前1小時是黃金時間。",
+                details: `
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>大白鯊：</strong>晚上的氣氛比白天好很多，而且這時候通常只要排 15-20 分鐘。</li>
+                        <li><strong>聖誕樹：</strong>位於紐約區圖書館前。晚上會有燈光秀，是 2025 必拍景點。</li>
+                        <li><strong>最後衝刺：</strong>閉園前 30 分鐘，如果好萊塢美夢排隊在 40 分鐘內，工作人員通常還會讓人排，這是你玩最後一項設施的機會。</li>
+                    </ul>`,
+                alt: null
+            }
+        ];
+
+        const mapZones = [
+            { id: "nintendo", name: "任天堂/咚奇剛", pos: "col-start-2 row-start-1", color: "border-green-500", icon: "fa-gamepad", text: "text-green-500", layout: "雙層結構。咚奇剛在1F深處。", nav: "園區最深處。必備整理券。", coords: "34.665442,135.432338" },
+            { id: "hp", name: "哈利波特", pos: "col-start-2 row-start-2", color: "border-purple-500", icon: "fa-hat-wizard", text: "text-purple-500", layout: "單一長街道，盡頭是城堡。", nav: "巨石陣入口。禁忌之旅有SR。", coords: "34.6660,135.4300" },
+            { id: "jurassic", name: "侏羅紀/水世界", pos: "col-start-2 row-start-3", color: "border-orange-500", icon: "fa-dragon", text: "text-orange-500", layout: "雨林風格。飛天翼龍在頭頂。", nav: "舊金山區過橋即達。", coords: "34.6660,135.4320" },
+            { id: "minion", name: "小小兵樂園", pos: "col-start-1 row-start-2", color: "border-yellow-500", icon: "fa-child", text: "text-yellow-500", layout: "U字型街道，盡頭是設施。", nav: "地圖左上方盡頭。", coords: "34.6670,135.4305" },
+            { id: "hollywood", name: "紐約/好萊塢", pos: "col-start-1 row-start-3", color: "border-blue-500", icon: "fa-city", text: "text-blue-500", layout: "棋盤式街道，有遮雨棚。", nav: "入園直走與右側。", coords: "34.6640,135.4310" },
+            { id: "entrance", name: "入口/地球儀", pos: "col-span-2 row-start-4", color: "border-white", icon: "fa-door-open", text: "text-white", layout: "開放廣場與商店街。", nav: "必經之地。", coords: "34.6635,135.4335" }
+        ];
+
+        // --- Render Logic ---
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('inactive');
+            });
+            document.getElementById(`btn-${tab}`).classList.add('active');
+            document.getElementById(`btn-${tab}`).classList.remove('inactive');
+
+            const area = document.getElementById('content-area');
+            area.innerHTML = '';
+            area.classList.remove('fade-in');
+            void area.offsetWidth;
+            area.classList.add('fade-in');
+
+            if (tab === 'timeline') renderTimeline(area);
+            if (tab === 'map') renderMap(area);
+            if (tab === 'tips') renderTips(area);
+            if (tab === 'ai') renderAI(area);
+        }
+
+        // 1. Timeline
+        function renderTimeline(container) {
+            let html = `
+                <div class="mb-4">
+                    <button onclick="analyzeSchedule()" class="w-full bg-gradient-to-r from-purple-700 to-indigo-700 border border-purple-500 text-white font-bold py-3 rounded-lg shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles animate-pulse text-yellow-300"></i>
+                        <span>AI 戰況分析</span>
+                    </button>
+                    <p class="text-[10px] text-gray-500 text-center mt-1">AI 參謀會根據目前時間提供建議</p>
+                </div>
+                <div class="space-y-4">
+            `;
+            
+            scheduleData.forEach((item) => {
+                html += `
+                <div class="relative pl-4 pb-4 border-l-2 border-gray-800 last:border-0 schedule-item" data-id="${item.id}" onclick="openMissionModal(${item.id})">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-black border-2 ${item.important ? 'border-red-500' : 'border-gray-600'}"></div>
+                    <div class="card-solid p-4 rounded-lg relative overflow-hidden group transition-transform active:scale-[0.98] cursor-pointer hover:border-gray-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-mono text-xl font-black ${item.important ? 'text-red-500' : 'text-blue-400'}">${item.time}</span>
+                            <div class="bg-[#222] rounded-full px-2 py-1 text-[10px] text-gray-400 border border-gray-700 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-info"></i> 點擊詳情
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">${item.title}</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-3 font-medium">${item.desc}</p>
+                        ${item.tip ? `<div class="bg-[#111] border border-gray-800 p-2 rounded text-xs text-yellow-500 flex gap-2"><i class="fa-solid fa-lightbulb mt-0.5"></i><span>${item.tip}</span></div>` : ''}
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html + `</div>`;
+        }
+
+        // 2. AI Chat
+        function renderAI(container) {
+            container.innerHTML = `
+                <div class="flex flex-col h-[70vh]">
+                    <div class="card-solid p-3 mb-2 rounded-lg bg-purple-900/10 border-purple-800">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-purple-800 flex items-center justify-center shrink-0 border border-purple-500">
+                                <i class="fa-solid fa-user-secret text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-purple-400 text-sm">USJ 戰術指揮官</h3>
+                                <p class="text-[10px] text-gray-400">系統狀態: <span id="api-status-text" class="text-gray-500">等待指令</span></p>
+                                <p class="text-xs text-gray-300 mt-1">士兵，報告你的狀況。需要 API Key 才能啟動通訊。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="chat-history" class="flex-1 overflow-y-auto mb-3 space-y-2 pr-1 custom-scrollbar">
+                        <div class="chat-ai chat-msg">
+                            我是你的 AI 戰術參謀。請先點擊右上角 <i class="fa-solid fa-gear"></i> 設定 API Key。<br>
+                            設定完成後，我可以幫你分析排隊策略、雨天備案或尋找餐廳。
+                        </div>
+                    </div>
+
+                    <div class="mt-auto">
+                        <div class="flex gap-2 mb-2 overflow-x-auto pb-1">
+                            <button onclick="sendQuickMsg('現在下大雨怎麼辦？')" class="whitespace-nowrap bg-gray-800 hover:bg-gray-700 border border-gray-600 text-xs px-3 py-1.5 rounded-full transition-colors">下雨備案</button>
+                            <button onclick="sendQuickMsg('我睡過頭了，現在才到！')" class="whitespace-nowrap bg-gray-800 hover:bg-gray-700 border border-gray-600 text-xs px-3 py-1.5 rounded-full transition-colors">睡過頭</button>
+                            <button onclick="sendQuickMsg('哪裡有不用排隊的餐廳？')" class="whitespace-nowrap bg-gray-800 hover:bg-gray-700 border border-gray-600 text-xs px-3 py-1.5 rounded-full transition-colors">找吃的</button>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="user-input" placeholder="輸入戰術指令..." class="flex-1 bg-[#111] border border-gray-700 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-purple-500 text-white placeholder-gray-600" onkeypress="handleKeyPress(event)">
+                            <button onclick="sendMessage()" class="bg-purple-700 hover:bg-purple-600 text-white rounded-lg px-4 py-2 transition-colors border border-purple-500">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            checkApiKeyStatus();
+        }
+
+        // 3. Map
+        function renderMap(container) {
+            let gridHtml = mapZones.map(zone => `
+                <div class="${zone.pos} card-solid rounded flex flex-col items-center justify-center p-3 border-l-4 ${zone.color} transition-transform active:scale-95 cursor-pointer hover:bg-white/5" onclick="openZoneModal('${zone.id}')">
+                    <i class="fa-solid ${zone.icon} ${zone.text} text-2xl mb-2"></i>
+                    <span class="text-xs font-bold text-gray-300">${zone.name}</span>
+                </div>
+            `).join('');
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-[#111] p-2 rounded border border-blue-900/50 text-center text-xs text-blue-200 mb-2">
+                        <i class="fa-solid fa-hand-pointer animate-bounce mr-1"></i> 點擊區域查看戰術地圖與導航
+                    </div>
+                    <div class="card-solid p-4 rounded-lg text-center">
+                        <h3 class="text-gray-400 text-sm mb-4">園區戰術分佈圖</h3>
+                        <div class="grid grid-cols-2 gap-2 aspect-[3/4] bg-[#050505] p-2 rounded border border-gray-800 relative">${gridHtml}</div>
+                    </div>
+                    <a href="https://www.usj.co.jp/web/d_common/img/usj-map-download.jpg" target="_blank" class="block w-full py-3 bg-blue-900 text-blue-100 text-center rounded font-bold text-sm hover:bg-blue-800 transition">下載官方全區地圖 (PDF) <i class="fa-solid fa-external-link-alt ml-1"></i></a>
+                </div>`;
+        }
+
+        // 4. Tips
+        function renderTips(container) {
+            container.innerHTML = `<div class="space-y-4">
+                <div class="card-solid p-5 rounded-lg border-l-4 border-blue-500">
+                    <h3 class="text-lg font-bold text-white mb-2"><i class="fa-solid fa-user-astronaut text-blue-500 mr-2"></i>單人騎士 (Single Rider)</h3>
+                    <p class="text-gray-400 text-xs mb-2">排隊時間減半的神技。適用：瑪利歐賽車、禁忌之旅、飛天翼龍、咚奇剛。</p>
+                </div>
+                <div class="card-solid p-5 rounded-lg border-l-4 border-red-500">
+                    <h3 class="text-lg font-bold text-white mb-2"><i class="fa-solid fa-utensils text-red-500 mr-2"></i>奇諾比奧餐廳</h3>
+                    <p class="text-gray-400 text-xs">需掃 QR Code 領整理券。基本票玩家下午進場通常吃不到，建議放棄。</p>
+                </div>
+            </div>`;
+        }
+
+        // --- Logic & AI ---
+
+        // Mission Modal Logic
+        function openMissionModal(id) {
+            const item = scheduleData.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('m-time').innerText = item.time;
+            document.getElementById('m-title').innerText = item.title;
+            document.getElementById('m-desc').innerHTML = item.desc;
+            document.getElementById('m-details').innerHTML = item.details;
+            
+            const altDiv = document.getElementById('m-alt');
+            if (item.alt) {
+                altDiv.classList.remove('hidden');
+                document.getElementById('m-alt-content').innerHTML = item.alt;
+            } else {
+                altDiv.classList.add('hidden');
+            }
+
+            document.getElementById('mission-modal').classList.remove('hidden');
+        }
+        function closeMissionModal() {
+            document.getElementById('mission-modal').classList.add('hidden');
+        }
+
+        // API Key Management
+        function openApiModal() { document.getElementById('api-modal').classList.remove('hidden'); document.getElementById('api-key-input').value = localStorage.getItem('gemini_api_key') || ''; }
+        function closeApiModal() { document.getElementById('api-modal').classList.add('hidden'); }
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            if (key) {
+                localStorage.setItem('gemini_api_key', key);
+                alert('API Key 已儲存！');
+                closeApiModal();
+                checkApiKeyStatus();
+            } else {
+                alert('請輸入有效的 API Key');
+            }
+        }
+        function checkApiKeyStatus() {
+            const key = localStorage.getItem('gemini_api_key');
+            const statusText = document.getElementById('api-status-text');
+            if(statusText) {
+                if (key) {
+                    statusText.innerText = "連線就緒";
+                    statusText.className = "text-green-500";
+                } else {
+                    statusText.innerText = "缺少 API Key";
+                    statusText.className = "text-red-500";
+                }
+            }
+        }
+
+        // AI Chat Functionality
+        async function callGemini(prompt, isAnalysis = false) {
+            const apiKey = localStorage.getItem('gemini_api_key');
+            if (!apiKey) {
+                return "系統錯誤：未設定 API Key。請點擊右上角齒輪圖示進行設定。";
+            }
+
+            const history = document.getElementById('chat-history');
+            if (!isAnalysis) {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'chat-ai chat-msg';
+                typingDiv.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+                history.appendChild(typingDiv);
+                history.scrollTop = history.scrollHeight;
+            }
+
+            const systemPrompt = `
+                你現在是 USJ (大阪環球影城) 的「特種作戰指揮官」。
+                你的任務：協助持有「基本門票」(沒有快速通關) 的遊客，在 2025 年 12 月的旺季生存並最大化遊玩價值。
+                
+                關鍵情報：
+                1. 時間：2025年12月 (旺季, 水世界休演)。
+                2. 必玩：咚奇剛國度(新開放)、瑪利歐賽車、禁忌之旅、飛天翼龍。
+                3. 策略：早起、單人騎士(Single Rider)、抽整理券(Seiriken)。
+                
+                回答風格：
+                - 軍事化、簡潔有力、講求效率。
+                - 稱呼使用者為「士兵」或「新兵」。
+                - 不要長篇大論，直接給出戰術建議。
+                - 使用繁體中文。
+            `;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            role: "user",
+                            parts: [{ text: prompt }]
+                        }],
+                        systemInstruction: {
+                            parts: [{ text: systemPrompt }]
+                        }
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (!isAnalysis) {
+                    history.lastChild.remove(); 
+                }
+                
+                if (data.error) {
+                    return "通訊干擾：" + data.error.message;
+                }
+                return data.candidates[0].content.parts[0].text;
+
+            } catch (e) {
+                if (!isAnalysis && history.lastChild) history.lastChild.remove();
+                return "連線失敗，請檢查網路或 API Key。";
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const history = document.getElementById('chat-history');
+            history.innerHTML += `<div class="chat-user chat-msg">${text}</div>`;
+            input.value = '';
+            history.scrollTop = history.scrollHeight;
+
+            const response = await callGemini(text);
+            const formattedResponse = marked.parse(response);
+            history.innerHTML += `<div class="chat-ai chat-msg">${formattedResponse}</div>`;
+            history.scrollTop = history.scrollHeight;
+        }
+
+        function sendQuickMsg(text) {
+            document.getElementById('user-input').value = text;
+            sendMessage();
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        async function analyzeSchedule() {
+            const now = new Date();
+            const timeString = now.getHours() + ":" + String(now.getMinutes()).padStart(2, '0');
+            switchTab('ai');
+            const history = document.getElementById('chat-history');
+            history.innerHTML += `<div class="chat-user chat-msg">請求戰況分析：目前時間 ${timeString}。請給出下一步指示。</div>`;
+            
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chat-ai chat-msg';
+            typingDiv.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span> 分析戰局中...';
+            history.appendChild(typingDiv);
+
+            const prompt = `目前時間是 ${timeString}。使用者是持有基本門票的遊客。請根據目前時間，判斷他現在應該在哪個區域、做什麼事？如果時間晚於 10:00 且他還沒提到整理券，請嚴厲警告他去抽任天堂整理券。`;
+            const response = await callGemini(prompt, true);
+            
+            typingDiv.remove();
+            const formattedResponse = marked.parse(response);
+            history.innerHTML += `<div class="chat-ai chat-msg">${formattedResponse}</div>`;
+            history.scrollTop = history.scrollHeight;
+        }
+
+        // Zone Modal Logic (Same as before)
+        function openZoneModal(zoneId) {
+            const zone = mapZones.find(z => z.id === zoneId);
+            if (!zone) return;
+            document.getElementById('modal-title').innerText = zone.name;
+            document.getElementById('modal-title').className = `text-xl font-black uppercase tracking-wider ${zone.text}`;
+            document.getElementById('modal-layout').innerText = zone.layout;
+            document.getElementById('modal-nav').innerText = zone.nav;
+            document.getElementById('btn-google-map').href = `https://www.google.com/maps/search/?api=1&query=${zone.coords}`;
+            document.getElementById('btn-search-map').href = `https://www.google.com/search?q=USJ+${zone.name}+Map&tbm=isch`;
+            document.getElementById('zone-modal').classList.remove('hidden');
+        }
+        function closeZoneModal() { document.getElementById('zone-modal').classList.add('hidden'); }
+        function closeMissionModal() { document.getElementById('mission-modal').classList.add('hidden'); }
+        
+        // Modal Click Outside
+        document.getElementById('zone-modal').addEventListener('click', (e) => { if (e.target.id === 'zone-modal') closeZoneModal(); });
+        document.getElementById('mission-modal').addEventListener('click', (e) => { if (e.target.id === 'mission-modal') closeMissionModal(); });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => { switchTab('timeline'); });
+    </script>
+</body>
+</html>
